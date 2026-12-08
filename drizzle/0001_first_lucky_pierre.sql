@@ -1,0 +1,2 @@
+ALTER TABLE "research_projects" ADD COLUMN "clerk_user_id" varchar(255) NOT NULL;--> statement-breakpoint
+ALTER TABLE "research_projects" ADD CONSTRAINT "research_projects_clerk_user_id_unique" UNIQUE("clerk_user_id");

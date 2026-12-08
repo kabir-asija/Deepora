@@ -1,0 +1,2 @@
+ALTER TABLE "research_projects" ADD COLUMN "depth" varchar(50) DEFAULT 'standard' NOT NULL;--> statement-breakpoint
+ALTER TABLE "research_projects" ADD COLUMN "include_web_search" boolean DEFAULT true NOT NULL;

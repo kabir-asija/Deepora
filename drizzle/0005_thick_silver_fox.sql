@@ -1,0 +1,2 @@
+ALTER TABLE "users" ADD COLUMN "default_research_depth" varchar(50) DEFAULT 'standard' NOT NULL;--> statement-breakpoint
+ALTER TABLE "users" ADD COLUMN "default_include_web_search" boolean DEFAULT true NOT NULL;
