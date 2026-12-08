@@ -1,15 +1,8 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import {
-  Crown,
-  Zap,
-  Sparkles,
-  ArrowUpRight,
-  RefreshCw,
-} from "lucide-react";
+import { Crown, Zap, Sparkles, ArrowUpRight, RefreshCw } from "lucide-react";
 
 export default function UsageCard() {
   const [usage, setUsage] = useState(null);
@@ -21,6 +14,7 @@ export default function UsageCard() {
       setError("");
 
       const response = await fetch("/api/user/usage", {
+        method: "POST",
         cache: "no-store",
       });
 
@@ -70,10 +64,7 @@ export default function UsageCard() {
 
   if (!usage) return null;
 
-  const percentage = Math.min(
-    100,
-    (usage.used / usage.limit) * 100
-  );
+  const percentage = Math.min(100, (usage.used / usage.limit) * 100);
 
   const isPro = usage.plan === "pro";
 
@@ -92,12 +83,8 @@ export default function UsageCard() {
           </div>
 
           <div>
-            <h2 className="font-bold text-gray-900">
-              Your Usage
-            </h2>
-            <p className="text-sm text-gray-500">
-              Monthly research allowance
-            </p>
+            <h2 className="font-bold text-gray-900">Your Usage</h2>
+            <p className="text-sm text-gray-500">Monthly research allowance</p>
           </div>
         </div>
 
@@ -118,7 +105,8 @@ export default function UsageCard() {
             <p className="text-3xl font-bold text-gray-900">
               {usage.used}
               <span className="text-lg font-medium text-gray-400">
-                {" "}/ {usage.limit}
+                {" "}
+                / {usage.limit}
               </span>
             </p>
 

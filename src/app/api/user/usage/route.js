@@ -5,7 +5,7 @@ import { auth } from "@clerk/nextjs/server";
 import { syncUser } from "@/lib/db/sync-user";
 import { getUserUsage } from "@/lib/usage";
 
-export async function GET() {
+export async function POST() {
   try {
     const { userId } = await auth();
 
